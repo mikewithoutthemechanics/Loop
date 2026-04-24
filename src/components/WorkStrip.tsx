@@ -11,11 +11,11 @@ interface WorkItem {
 }
 
 const WORKS: WorkItem[] = [
-  { id: 1, title: 'Kinetic Poster', desc: 'Staggered reveal text', color: '#00e5c4' },
-  { id: 2, title: 'Brand System', desc: 'Depth parallax set', color: '#6040ff' },
-  { id: 3, title: '3D Gallery', desc: 'WebGL card distortion', color: '#fbbf24' },
-  { id: 4, title: 'Motion UI Kit', desc: 'Lenis + GSAP kit', color: '#06b6d4' },
-  { id: 5, title: 'Editorial', desc: 'Scroll narrative', color: '#84cc16' },
+  { id: 1, title: 'AI Match Engine', desc: 'Instant buyer-property matching', color: '#00e5c4' },
+  { id: 2, title: 'Smart CRM', desc: 'Automated lead nurture', color: '#6040ff' },
+  { id: 3, title: 'Market Analytics', desc: 'Live dashboards & forecasting', color: '#fbbf24' },
+  { id: 4, title: 'Maintenance Hub', desc: 'AI triage and scheduling', color: '#06b6d4' },
+  { id: 5, title: 'Tenant Portal', desc: 'Rent pay & requests', color: '#84cc16' },
 ];
 
 export function WorkStrip({ reduced }: { reduced?: boolean }) {

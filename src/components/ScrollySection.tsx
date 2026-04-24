@@ -3,10 +3,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
 const SECTIONS = [
-  { label: 'Pinpoint', desc: 'Pinned scrollytelling frames freeze while content swaps inside them.', color: '#00e5c4' },
-  { label: 'Snap', desc: 'Section boundaries gently snap, easing into perfect alignment.', color: '#6040ff' },
-  { label: 'Scrub', desc: 'Timelines scrub fluidly synced to scroll with subtle inertia.', color: '#fbbf24' },
-  { label: 'Blend', desc: 'Seamless opacity + perspective transitions hide all seams.', color: '#06b6d4' },
+  { label: 'Match', desc: 'AI precision-matches buyers to ideal listings in real-time.', color: '#00e5c4' },
+  { label: 'Nurture', desc: 'Automated, predictive follow-ups convert leads faster.', color: '#6040ff' },
+  { label: 'Analyze', desc: 'Live dashboards reveal yield, vacancy, and market velocity.', color: '#fbbf24' },
+  { label: 'Maintain', desc: 'Smart triage schedules vendors before issues escalate.', color: '#06b6d4' },
 ];
 
 export function ScrollySection() {
