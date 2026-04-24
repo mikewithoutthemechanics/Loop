@@ -1,0 +1,814 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* =============================================================
+   Design tokens — dark surface, cyan accent, Roboto.
+   Legacy Tailwind utility class names (bg-white, text-charcoal-*,
+   bg-lime-*, from-white, etc.) are remapped to the new palette so
+   ~1,600 class references across the app re-theme without needing
+   per-component edits.
+   ============================================================= */
+:root {
+  /* Semantic surfaces */
+  --surface-base: #000000;
+  --surface-raised: #2a2a2a;
+  --surface-strong: #00beff;
+
+  /* Semantic text */
+  --text-primary: #ffffff;
+  --text-secondary: #cfcfcf;   /* raised low-contrast body */
+  --text-tertiary: #86868b;
+
+  /* Typography scale */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 21px;
+  --font-size-4xl: 22px;
+  --font-size-base: 16px;
+  --font-weight-base: 400;
+  --line-height-base: 24px;
+  --font-family-primary: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --space-1: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 12.5px;
+  --space-5: 13px;
+  --space-6: 14.4px;
+  --space-7: 20px;
+  --space-8: 23px;
+
+  /* Radius */
+  --radius-xs: 3px;
+  --radius-sm: 20px;
+  --radius-md: 50px;
+
+  /* Motion */
+  --motion-duration-instant: 250ms;
+  --motion-duration-fast: 300ms;
+  --motion-duration-normal: 400ms;
+
+  /* Legacy colour names. Charcoal retains its "dark ramp" meaning so
+     bg-charcoal-900 stays dark. text-charcoal-* is inverted below via
+     explicit utility overrides so labels stay readable on the dark base. */
+  --white: #2a2a2a;
+  --white-50: #1e1e1e;
+  --white-100: #1a1a1a;
+  --black: #000000;
+
+  --charcoal-50:  #f5f5f5;
+  --charcoal-100: #e8e8e8;
+  --charcoal-200: #2a2a2a;
+  --charcoal-300: #3d3d3d;
+  --charcoal-400: #6b6b6b;
+  --charcoal-500: #86868b;
+  --charcoal-600: #3d3d3d;
+  --charcoal-700: #2a2a2a;
+  --charcoal-800: #1a1a1a;
+  --charcoal-900: #0a0a0a;
+  --charcoal-950: #000000;
+
+  /* Accent ramp (was lime; now cyan brand) */
+  --lime-50:  #001a22;
+  --lime-100: #002b3a;
+  --lime-200: #00475e;
+  --lime-300: #007ea8;
+  --lime-400: #00beff;
+  --lime-500: #00a7e0;
+  --lime-600: #0090c2;
+  --lime-700: #006d94;
+
+  --sky-50:  #001a22;
+  --sky-100: #002b3a;
+  --sky-200: #00475e;
+  --sky-300: #33cfff;
+  --sky-400: #00beff;
+  --sky-500: #00a7e0;
+  --sky-600: #0090c2;
+  --sky-700: #006d94;
+
+  --purple-50:  #1a0b2e;
+  --purple-100: #2a1246;
+  --purple-200: #3e1e63;
+  --purple-300: #5a2a8a;
+  --purple-400: #9333EA;
+  --purple-500: #A855F7;
+  --purple-600: #C084FC;
+
+  /* Semantic aliases */
+  --background: var(--surface-base);
+  --foreground: var(--text-primary);
+  --card: var(--surface-raised);
+  --card-border: #1f1f1f;
+  --primary: var(--surface-strong);
+  --primary-foreground: var(--surface-base);
+  --primary-600: #0090c2;
+  --accent: var(--surface-strong);
+  --accent-foreground: var(--surface-base);
+  --accent-600: #0090c2;
+  --accent-700: #006d94;
+  --expense: #f43f5e;
+  --expense-600: #e11d48;
+  --expense-700: #be123c;
+
+  /* Status */
+  --emerald-500: #10B981;
+  --emerald-600: #059669;
+  --amber-500: #F59E0B;
+  --amber-600: #D97706;
+  --rose-500: #F43F5E;
+  --rose-600: #E11D48;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+
+  /* Maintenance ticket badges (dark-theme) */
+  --status-new-bg: #1f1f1f;
+  --status-new-text: var(--text-primary);
+  --status-in-progress-bg: var(--surface-strong);
+  --status-in-progress-text: var(--surface-base);
+  --status-pending-bg: var(--sky-500);
+  --status-pending-text: var(--text-primary);
+  --status-ai-classified-bg: var(--purple-500);
+  --status-ai-classified-text: var(--text-primary);
+  --status-assigned-bg: var(--blue-500);
+  --status-assigned-text: var(--text-primary);
+  --status-completed-bg: var(--emerald-500);
+  --status-completed-text: var(--text-primary);
+  --status-cancelled-bg: var(--rose-500);
+  --status-cancelled-text: var(--text-primary);
+}
+
+/* =============================================================
+   Tailwind 4 @theme — expose semantic tokens as utility classes
+   and remap Tailwind's built-in lime / sky palettes onto the cyan
+   brand so every bg-lime-*, from-lime-*, bg-sky-*, etc. flips to
+   the new accent without editing components.
+   ============================================================= */
+@theme {
+  --font-sans: var(--font-family-primary);
+
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-strong: var(--surface-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+
+  --duration-instant: var(--motion-duration-instant);
+  --duration-fast: var(--motion-duration-fast);
+  --duration-normal: var(--motion-duration-normal);
+
+  /* Cyan accent — overrides Tailwind's default lime */
+  --color-lime-50:  #001a22;
+  --color-lime-100: #002b3a;
+  --color-lime-200: #00475e;
+  --color-lime-300: #007ea8;
+  --color-lime-400: #00beff;
+  --color-lime-500: #00a7e0;
+  --color-lime-600: #0090c2;
+  --color-lime-700: #006d94;
+
+  /* Sky aligned to the same brand axis */
+  --color-sky-50:  #001a22;
+  --color-sky-100: #002b3a;
+  --color-sky-200: #00475e;
+  --color-sky-300: #33cfff;
+  --color-sky-400: #00beff;
+  --color-sky-500: #00a7e0;
+  --color-sky-600: #0090c2;
+  --color-sky-700: #006d94;
+
+  /* Custom charcoal ramp (not part of Tailwind defaults). Kept as a
+     dark ramp so bg-charcoal-900 reads as a deep surface. Text and
+     border utilities that use these colours are inverted in the
+     override block below. */
+  --color-charcoal-50:  #f5f5f5;
+  --color-charcoal-100: #e8e8e8;
+  --color-charcoal-200: #2a2a2a;
+  --color-charcoal-300: #3d3d3d;
+  --color-charcoal-400: #6b6b6b;
+  --color-charcoal-500: #86868b;
+  --color-charcoal-600: #3d3d3d;
+  --color-charcoal-700: #2a2a2a;
+  --color-charcoal-800: #1a1a1a;
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-950: #000000;
+}
+
+/* =============================================================
+   Base element styling — dark theme.
+   ============================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-base);
+}
+
+body {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+p, span, li, label, td, th, dd, dt, blockquote, figcaption {
+  color: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-base);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: var(--radius-xs);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d3d;
+}
+
+/* =============================================================
+   Tailwind utility overrides.
+   These are placed OUTSIDE any @layer so they land AFTER Tailwind's
+   emitted utilities in the cascade and win on source order. The
+   :where() wrapper keeps specificity low so component-level classes
+   can still override when needed.
+   ============================================================= */
+
+/* bg-white = raised card surface on dark, not pure white */
+:where(.bg-white) { background-color: var(--surface-raised); }
+:where(.bg-white\/90) { background-color: color-mix(in srgb, var(--surface-raised) 90%, transparent); }
+:where(.bg-white\/80) { background-color: color-mix(in srgb, var(--surface-raised) 80%, transparent); }
+:where(.bg-white\/70) { background-color: color-mix(in srgb, var(--surface-raised) 70%, transparent); }
+:where(.bg-white\/60) { background-color: color-mix(in srgb, var(--surface-raised) 60%, transparent); }
+:where(.bg-white\/50) { background-color: color-mix(in srgb, var(--surface-raised) 50%, transparent); }
+:where(.bg-white\/30) { background-color: color-mix(in srgb, var(--surface-raised) 30%, transparent); }
+:where(.bg-white\/20) { background-color: color-mix(in srgb, #ffffff 20%, transparent); }
+:where(.bg-white\/10) { background-color: color-mix(in srgb, #ffffff 10%, transparent); }
+:where(.bg-white\/5)  { background-color: color-mix(in srgb, #ffffff 5%, transparent); }
+
+/* text-white must stay white (Tailwind maps it to --color-white which
+   we don't override — but just in case, enforce). */
+:where(.text-white) { color: #ffffff; }
+
+/* border-white on dark theme = subtle light border */
+:where(.border-white) { border-color: #3d3d3d; }
+:where(.border-white\/20) { border-color: color-mix(in srgb, #ffffff 20%, transparent); }
+:where(.border-white\/10) { border-color: color-mix(in srgb, #ffffff 10%, transparent); }
+
+/* Legacy gradients using from/to-white: read as dark base */
+:where(.from-white) { --tw-gradient-from: var(--surface-base); }
+:where(.to-white)   { --tw-gradient-to: var(--surface-base); }
+:where(.via-white)  { --tw-gradient-via: var(--surface-base); }
+
+/* text-charcoal-* — invert the ramp so labels stay readable on dark. */
+:where(.text-charcoal-50)  { color: #1a1a1a; }
+:where(.text-charcoal-100) { color: #2a2a2a; }
+:where(.text-charcoal-200) { color: #3d3d3d; }
+:where(.text-charcoal-300) { color: #525252; }
+:where(.text-charcoal-400) { color: #6b6b6b; }
+:where(.text-charcoal-500) { color: #86868b; }
+:where(.text-charcoal-600) { color: #c8c8c8; }
+:where(.text-charcoal-700) { color: #e0e0e0; }
+:where(.text-charcoal-800) { color: #f2f2f2; }
+:where(.text-charcoal-900) { color: #ffffff; }
+:where(.text-charcoal-950) { color: #ffffff; }
+
+/* border-charcoal-* — borders on dark use subtle dark variants. */
+:where(.border-charcoal-50)  { border-color: #141414; }
+:where(.border-charcoal-100) { border-color: #1f1f1f; }
+:where(.border-charcoal-200) { border-color: #2a2a2a; }
+:where(.border-charcoal-300) { border-color: #3d3d3d; }
+:where(.border-charcoal-400) { border-color: #6b6b6b; }
+:where(.border-charcoal-500) { border-color: #525252; }
+:where(.border-charcoal-600) { border-color: #3d3d3d; }
+:where(.border-charcoal-700) { border-color: #2a2a2a; }
+:where(.border-charcoal-800) { border-color: #1f1f1f; }
+:where(.border-charcoal-900) { border-color: #1f1f1f; }
+
+/* divide-charcoal-* — same as borders */
+:where(.divide-charcoal-100 > :not([hidden]) ~ :not([hidden])) { border-color: #1f1f1f; }
+:where(.divide-charcoal-200 > :not([hidden]) ~ :not([hidden])) { border-color: #2a2a2a; }
+
+/* ring offsets against dark base */
+:where(.ring-offset-charcoal-900) { --tw-ring-offset-color: #0a0a0a; }
+:where(.ring-offset-charcoal-950) { --tw-ring-offset-color: #000000; }
+
+/* text-black -> bright on dark so legacy "text-black" labels read. */
+:where(.text-black) { color: #ffffff; }
+
+/* =============================================================
+   Arbitrary hex utility remaps.
+
+   Several pages predate the dark system and reach for concrete hex
+   values (e.g. `bg-[#D8F053]` for the old lime brand, `bg-[#F5F5F5]`
+   for light card surfaces). These classes compile to escaped
+   selectors and bypass the CSS-variable remap above, so they must
+   be re-pointed explicitly. Keep these keyed on the literal hex
+   so a grep still lands the reader here.
+   ============================================================= */
+
+/* Old lime brand → cyan accent */
+:where(.bg-\[\#D8F053\]) { background-color: var(--surface-strong); }
+:where(.hover\:bg-\[\#D8F053\]:hover) { background-color: var(--surface-strong); }
+:where(.bg-\[\#D8F053\]\/10) { background-color: color-mix(in srgb, var(--surface-strong) 10%, transparent); }
+:where(.bg-\[\#D8F053\]\/20) { background-color: color-mix(in srgb, var(--surface-strong) 20%, transparent); }
+:where(.bg-\[\#D8F053\]\/30) { background-color: color-mix(in srgb, var(--surface-strong) 30%, transparent); }
+:where(.hover\:bg-\[\#D8F053\]\/30:hover) { background-color: color-mix(in srgb, var(--surface-strong) 30%, transparent); }
+:where(.border-\[\#D8F053\]) { border-color: var(--surface-strong); }
+:where(.border-\[\#D8F053\]\/30) { border-color: color-mix(in srgb, var(--surface-strong) 30%, transparent); }
+:where(.hover\:border-\[\#D8F053\]:hover) { border-color: var(--surface-strong); }
+:where(.text-\[\#D8F053\]) { color: var(--surface-strong); }
+
+/* Old lime hover → darker cyan */
+:where(.bg-\[\#C2DC34\]) { background-color: #0090c2; }
+:where(.hover\:bg-\[\#C2DC34\]:hover) { background-color: #0090c2; }
+
+/* Light neutral surfaces → dark theme surfaces */
+:where(.bg-\[\#FFFFFF\]) { background-color: var(--surface-base); }
+:where(.bg-\[\#F5F5F5\]) { background-color: var(--surface-raised); }
+:where(.bg-\[\#F5F5F5\]\/50) { background-color: color-mix(in srgb, var(--surface-raised) 50%, transparent); }
+:where(.border-\[\#E5E5E5\]) { border-color: #3d3d3d; }
+
+/* Dim grey label text → readable tertiary text on dark */
+:where(.text-\[\#525252\]) { color: var(--text-tertiary); }
+
+/* =============================================================
+   Tailwind gray scale on dark surfaces.
+
+   `bg-gray-50/100/200` (header rail, hover states, chips) and
+   `border-gray-100/200` (sidebar dividers) were authored against a
+   light theme. Re-point the low end of the ramp so they read as
+   subtle dark surfaces/borders. Mid/high gray utilities already
+   read fine against dark so leave them alone.
+   ============================================================= */
+:where(.bg-gray-50)  { background-color: var(--surface-raised); }
+:where(.bg-gray-100) { background-color: #1f1f1f; }
+:where(.bg-gray-200) { background-color: #2a2a2a; }
+:where(.hover\:bg-gray-50:hover)  { background-color: #1f1f1f; }
+:where(.hover\:bg-gray-100:hover) { background-color: #1f1f1f; }
+
+:where(.border-gray-100) { border-color: #1f1f1f; }
+:where(.border-gray-200) { border-color: #2a2a2a; }
+:where(.border-gray-300) { border-color: #3d3d3d; }
+:where(.divide-gray-100 > :not([hidden]) ~ :not([hidden])) { border-color: #1f1f1f; }
+:where(.divide-gray-200 > :not([hidden]) ~ :not([hidden])) { border-color: #2a2a2a; }
+
+/* text-gray-500 / 600 renders as grey-on-grey body text on dark —
+   lift to the tertiary/secondary tokens. */
+:where(.text-gray-400) { color: var(--text-tertiary); }
+:where(.text-gray-500) { color: var(--text-tertiary); }
+:where(.text-gray-600) { color: var(--text-secondary); }
+
+/* Legacy lime-on-button text: old theme set text-black on lime chips.
+   On the new cyan chips the button surface is bright, so black text
+   still reads — leave .text-black alone where it lives on a cyan
+   background, the earlier override to white is fine since :where()
+   loses to the component's own explicit class when the element also
+   sets a background. For the specific `bg-[#D8F053] text-black`
+   pairings we keep text dark against the bright cyan fill: */
+:where(.bg-\[\#D8F053\].text-black),
+:where(.bg-\[\#D8F053\] .text-black) { color: var(--surface-base); }
+
+/* =============================================================
+   Tailwind stone / slate / neutral / zinc ramps on dark surfaces.
+
+   Large swaths of the app (dashboard cards, lead list, maintenance,
+   property form, tool panels) were authored against a light theme
+   with `bg-stone-50`, `bg-slate-100`, `border-stone-200`, and
+   `text-stone-900` / `text-slate-900`. On the dark base these render
+   as opaque white boxes with near-invisible dark body text. Remap
+   the low end of each ramp to dark surfaces / borders, and lift the
+   dark end of the text ramp to readable foreground tokens.
+   ============================================================= */
+
+/* Light surface backgrounds → dark raised surface */
+:where(
+  .bg-stone-50, .bg-stone-100, .bg-stone-200,
+  .bg-slate-50, .bg-slate-100, .bg-slate-200,
+  .bg-neutral-50, .bg-neutral-100, .bg-neutral-200,
+  .bg-zinc-50, .bg-zinc-100, .bg-zinc-200
+) { background-color: var(--surface-raised); }
+
+:where(
+  .hover\:bg-stone-50:hover, .hover\:bg-stone-100:hover,
+  .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover,
+  .hover\:bg-neutral-50:hover, .hover\:bg-neutral-100:hover,
+  .hover\:bg-zinc-50:hover, .hover\:bg-zinc-100:hover
+) { background-color: #1f1f1f; }
+
+/* Light borders → subtle dark dividers */
+:where(
+  .border-stone-100, .border-stone-200, .border-stone-300,
+  .border-slate-100, .border-slate-200, .border-slate-300,
+  .border-neutral-100, .border-neutral-200, .border-neutral-300,
+  .border-zinc-100, .border-zinc-200, .border-zinc-300
+) { border-color: #3d3d3d; }
+
+:where(
+  .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-stone-200 > :not([hidden]) ~ :not([hidden]),
+  .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-slate-200 > :not([hidden]) ~ :not([hidden])
+) { border-color: #2a2a2a; }
+
+/* Dark-on-dark body/heading text → lift to primary / secondary / tertiary */
+:where(
+  .text-stone-900, .text-stone-800, .text-stone-700,
+  .text-slate-900, .text-slate-800, .text-slate-700,
+  .text-neutral-900, .text-neutral-800, .text-neutral-700,
+  .text-zinc-900, .text-zinc-800, .text-zinc-700
+) { color: var(--text-primary); }
+
+:where(
+  .text-stone-600, .text-slate-600, .text-neutral-600, .text-zinc-600
+) { color: var(--text-secondary); }
+
+:where(
+  .text-stone-500, .text-stone-400,
+  .text-slate-500, .text-slate-400,
+  .text-neutral-500, .text-neutral-400,
+  .text-zinc-500, .text-zinc-400
+) { color: var(--text-tertiary); }
+
+/* Placeholder: inputs using `placeholder:text-stone-*` / `placeholder:text-slate-*` */
+:where(
+  .placeholder\:text-stone-400::placeholder,
+  .placeholder\:text-stone-500::placeholder,
+  .placeholder\:text-slate-400::placeholder,
+  .placeholder\:text-slate-500::placeholder,
+  .placeholder\:text-neutral-400::placeholder,
+  .placeholder\:text-zinc-400::placeholder
+) { color: var(--text-tertiary); }
+
+/* Text lifts for `text-gray-700/800/900` which render nearly-black on dark. */
+:where(.text-gray-700, .text-gray-800, .text-gray-900) { color: var(--text-primary); }
+
+/* =============================================================
+   Tinted status badge / alert surfaces.
+
+   Classes like `bg-green-100 text-green-800` encode a light-themed
+   status pill: pale tinted background + dark tinted text. On the dark
+   base the pale backgrounds read as opaque near-white boxes.
+   Re-point each 50/100/200 tinted background to a translucent overlay
+   of the hue so the accent stays recognisable, and lift paired
+   700/800/900 text to the lighter 300/200 shade so the label is
+   readable on the translucent dark tint.
+   ============================================================= */
+
+:where(.bg-red-50, .bg-red-100, .bg-red-200, .bg-rose-50, .bg-rose-100, .bg-rose-200)
+  { background-color: color-mix(in srgb, #ef4444 18%, transparent); }
+:where(.bg-amber-50, .bg-amber-100, .bg-amber-200, .bg-yellow-50, .bg-yellow-100, .bg-yellow-200)
+  { background-color: color-mix(in srgb, #f59e0b 18%, transparent); }
+:where(.bg-green-50, .bg-green-100, .bg-green-200, .bg-emerald-50, .bg-emerald-100, .bg-emerald-200, .bg-teal-50, .bg-teal-100, .bg-teal-200)
+  { background-color: color-mix(in srgb, #10b981 18%, transparent); }
+:where(.bg-blue-50, .bg-blue-100, .bg-blue-200, .bg-sky-50, .bg-sky-100, .bg-sky-200, .bg-cyan-50, .bg-cyan-100, .bg-cyan-200, .bg-indigo-50, .bg-indigo-100, .bg-indigo-200)
+  { background-color: color-mix(in srgb, #3b82f6 18%, transparent); }
+:where(.bg-purple-50, .bg-purple-100, .bg-purple-200, .bg-violet-50, .bg-violet-100, .bg-violet-200, .bg-fuchsia-50, .bg-fuchsia-100, .bg-fuchsia-200, .bg-pink-50, .bg-pink-100, .bg-pink-200)
+  { background-color: color-mix(in srgb, #a855f7 18%, transparent); }
+
+/* Paired dark status text → lighter shade for readability on the translucent tint. */
+:where(.text-red-700, .text-red-800, .text-red-900, .text-rose-700, .text-rose-800, .text-rose-900)
+  { color: #fca5a5; }
+:where(.text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-800, .text-yellow-900)
+  { color: #fcd34d; }
+:where(.text-green-700, .text-green-800, .text-green-900, .text-emerald-700, .text-emerald-800, .text-emerald-900, .text-teal-700, .text-teal-800, .text-teal-900)
+  { color: #6ee7b7; }
+:where(.text-blue-700, .text-blue-800, .text-blue-900, .text-sky-700, .text-sky-800, .text-sky-900, .text-cyan-700, .text-cyan-800, .text-cyan-900, .text-indigo-700, .text-indigo-800, .text-indigo-900)
+  { color: #93c5fd; }
+:where(.text-purple-700, .text-purple-800, .text-purple-900, .text-violet-700, .text-violet-800, .text-violet-900, .text-fuchsia-700, .text-fuchsia-800, .text-fuchsia-900, .text-pink-700, .text-pink-800, .text-pink-900)
+  { color: #d8b4fe; }
+
+/* =============================================================
+   Reusable component classes (dark theme).
+   ============================================================= */
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  transition: all var(--motion-duration-fast) cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+}
+
+.card:hover {
+  border-color: #3d3d3d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.04);
+}
+
+.card-elevated {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.card-elevated:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+.card-lg { border-radius: 24px; }
+.card-sm { border-radius: 16px; }
+
+.glass {
+  background: rgba(42, 42, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all var(--motion-duration-fast) ease;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--surface-strong);
+  color: var(--surface-base);
+  box-shadow: 0 2px 8px rgba(0, 190, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background: #33cfff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 190, 255, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid #3d3d3d;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-raised);
+  border-color: #525252;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.btn-accent {
+  background: var(--surface-strong);
+  color: var(--surface-base);
+  box-shadow: 0 2px 8px rgba(0, 190, 255, 0.3);
+}
+
+.btn-accent:hover {
+  background: #33cfff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 190, 255, 0.45);
+}
+
+/* Inputs */
+input, select, textarea {
+  font-family: var(--font-family-primary);
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  border: 1px solid #3d3d3d;
+  border-radius: 9999px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  transition: all var(--motion-duration-fast) ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--surface-strong);
+  box-shadow: 0 0 0 3px rgba(0, 190, 255, 0.2);
+}
+
+.input:hover {
+  border-color: #525252;
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.badge-danger  { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+.badge-info    { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.badge-neutral { background: #1f1f1f; color: var(--text-tertiary); }
+.badge-lime    { background: var(--surface-strong); color: var(--surface-base); }
+.badge-sky     { background: var(--surface-strong); color: var(--surface-base); }
+
+/* Tables */
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid #1f1f1f;
+  background: var(--surface-raised);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  background: #1e1e1e;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #1f1f1f;
+  font-size: 0.8125rem;
+  color: #d0d0d0;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* =============================================================
+   Animations & motion utilities.
+   ============================================================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.animate-fade-in { animation: fadeIn var(--motion-duration-fast) ease-out; }
+.animate-slide-up { animation: slideUp var(--motion-duration-fast) ease-out; }
+.animate-scale-in { animation: scaleIn var(--motion-duration-instant) ease-out; }
+
+/* Motion reduced */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sidebar link hover/active state */
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-xs);
+  transition: all var(--motion-duration-instant) ease;
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+}
+
+.sidebar-link-active {
+  color: var(--surface-base);
+  background: var(--surface-strong);
+}
+
+.sidebar-link-active::before {
+  content: none;
+}
+
+/* Text utilities (dark theme) */
+.text-muted { color: var(--text-tertiary); }
+.text-muted-dark { color: var(--text-tertiary); }
+.text-success { color: #34d399; }
+.text-warning { color: #fbbf24; }
+.text-danger { color: #fb7185; }
+.text-lime { color: var(--surface-strong); }
+.text-sky { color: var(--surface-strong); }
+.text-dark { color: var(--text-primary); }
+
+.border-light { border-color: #1f1f1f; }
+.border-lime { border-color: var(--surface-strong); }
+.border-sky { border-color: var(--surface-strong); }
+.border-dark { border-color: #3d3d3d; }
+
+/* Focus visible — required by WCAG 2.2 AA */
+*:focus-visible {
+  outline: 2px solid var(--surface-strong);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Shadow utilities (subtle on dark) */
+.shadow-card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3); }
+.shadow-card-hover:hover { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); }
+.shadow-button { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.shadow-button-hover:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
+.shadow-lime { box-shadow: 0 4px 12px rgba(0, 190, 255, 0.35); }
+.shadow-sky { box-shadow: 0 4px 12px rgba(0, 190, 255, 0.35); }
+
+/* Lift utilities */
+.lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.lift:hover { transform: translateY(-2px); }
+.lift:active { transform: translateY(0); }
+.lift-sm:hover { transform: translateY(-1px); }
+.lift-lg:hover { transform: translateY(-4px); }
+
+.glow-lime { box-shadow: 0 0 20px rgba(0, 190, 255, 0.5); }
+.glow-sky { box-shadow: 0 0 20px rgba(0, 190, 255, 0.5); }
+.glow-lime-subtle { box-shadow: 0 0 10px rgba(0, 190, 255, 0.3); }
+
+/* Typography utility shortcuts */
+.text-xs  { font-size: var(--font-size-xs); }
+.text-sm  { font-size: var(--font-size-sm); }
+.text-md  { font-size: var(--font-size-md); }
+.text-lg  { font-size: var(--font-size-lg); }
+.text-xl  { font-size: var(--font-size-xl); }
